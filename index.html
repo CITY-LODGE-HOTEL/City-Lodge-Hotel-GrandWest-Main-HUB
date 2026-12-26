@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Lodge Hotel GrandWest — Operations Hub</title>
+  <style>
+    :root {
+      --cl-red: #C8102E;
+      --cl-red-dark: #9E0B22;
+      --cl-dark: #1E293B;
+      --cl-slate: #475569;
+      --cl-muted: #94A3B8;
+      --cl-bg: #F1F5F9;
+      --cl-card: #FFFFFF;
+      --cl-border: #E2E8F0;
+      --cl-green: #0F766E;
+      --cl-green-bg: #CCFBF1;
+      --cl-amber: #B45309;
+      --cl-amber-bg: #FEF3C7;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--cl-bg);
+      color: var(--cl-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: var(--cl-card);
+      border-bottom: 3px solid var(--cl-red);
+      padding: 16px 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      background: var(--cl-red);
+      color: #fff;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      font-size: 0.85rem;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--cl-dark);
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: var(--cl-slate);
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .date-badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cl-slate);
+      background: var(--cl-bg);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--cl-border);
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--cl-border);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      width: 240px;
+      background: #F8FAFC;
+      color: var(--cl-dark);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--cl-red);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--cl-muted);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 24px 40px;
+      flex: 1;
+    }
+
+    /* Department Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--cl-border);
+      padding-bottom: 14px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: 1px solid var(--cl-border);
+      background: var(--cl-card);
+      color: var(--cl-slate);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--cl-red);
+      color: var(--cl-red);
+    }
+
+    .tab-btn.active {
+      background: var(--cl-red);
+      border-color: var(--cl-red);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(200, 16, 46, 0.25);
+    }
+
+    .lock-icon {
+      width: 15px;
+      height: 15px;
+      opacity: 0.85;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--cl-dark);
+    }
+
+    .section-header span {
+      font-size: 0.88rem;
+      color: var(--cl-slate);
+    }
+
+    .lock-btn {
+      background: #fff;
+      border: 1px solid var(--cl-border);
+      color: var(--cl-slate);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lock-btn:hover {
+      border-color: var(--cl-red);
+      color: var(--cl-red);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .tool-card {
+      background: var(--cl-card);
+      border: 1px solid var(--cl-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tool-card.live:hover {
+      transform: translateY(-3px);
+      border-color: var(--cl-red);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    .tool-card.soon {
+      background: #F8FAFC;
+      opacity: 0.85;
+      cursor: default;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge.live {
+      background: var(--cl-green-bg);
+      color: var(--cl-green);
+    }
+
+    .badge.soon {
+      background: var(--cl-amber-bg);
+      color: var(--cl-amber);
+    }
+
+    .tool-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--cl-dark);
+      margin-bottom: 6px;
+    }
+
+    .tool-card p {
+      font-size: 0.88rem;
+      color: var(--cl-slate);
+      line-height: 1.45;
+    }
+
+    .card-action {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cl-red);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-card.soon .card-action {
+      color: var(--cl-muted);
+      font-weight: 600;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--cl-card);
+      border: 1px dashed var(--cl-border);
+      border-radius: var(--radius);
+      color: var(--cl-slate);
+    }
+
+    /* PIN Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--cl-card);
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .modal h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.88rem;
+      color: var(--cl-slate);
+      margin-bottom: 20px;
+    }
+
+    .pin-input {
+      width: 100%;
+      font-size: 1.6rem;
+      letter-spacing: 10px;
+      text-align: center;
+      padding: 12px;
+      border: 2px solid var(--cl-border);
+      border-radius: 10px;
+      outline: none;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .pin-input:focus {
+      border-color: var(--cl-red);
+    }
+
+    .pin-error {
+      color: var(--cl-red);
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 18px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--cl-red);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--cl-red-dark);
+    }
+
+    .btn-secondary {
+      background: var(--cl-bg);
+      color: var(--cl-slate);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.8rem;
+      color: var(--cl-muted);
+      border-top: 1px solid var(--cl-border);
+      background: var(--cl-card);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Upload your exact stacked logo into the same GitHub folder named logo.png -->
+        <img src="./logo.png" alt="City Lodge Hotel GrandWest Logo"
+             onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" />
+        <div id="logoFallback" class="brand-fallback">CITY LODGE<br>GRANDWEST</div>
+        <div class="brand-text">
+          <h1>City Lodge Hotel GrandWest</h1>
+          <p>Operations &amp; Management Hub</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="date-badge" id="todayDate"></div>
+        <div class="search-box">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search tools..." />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs-bar" id="tabsBar">
+      <button class="tab-btn active" data-tab="front-office">Front Office</button>
+      <button class="tab-btn" data-tab="reservations">Reservations</button>
+      <button class="tab-btn" data-tab="duty-manager">
+        <svg class="lock-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        Duty Manager
+      </button>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2 id="sectionTitle">Front Office</h2>
+        <span id="sectionSubtitle">Daily shift, banking, and operations tools</span>
+      </div>
+      <button class="lock-btn" id="lockDmBtn" style="display:none;" onclick="lockDutyManager()">Lock Duty Manager</button>
+    </div>
+
+    <div class="grid" id="toolsGrid"></div>
+  </main>
+
+  <footer>
+    City Lodge Hotel GrandWest &bull; Internal Operations Hub
+  </footer>
+
+  <!-- PIN Modal for Duty Manager -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal">
+      <h3>Duty Manager Access</h3>
+      <p>Enter your 4-digit PIN to open Duty Manager tools.</p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <div class="pin-error" id="pinError"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closePinModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="verifyPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CHANGE YOUR DUTY MANAGER PIN HERE
+    // =========================================================================
+    const DUTY_MANAGER_PIN = "1234";
+
+    // =========================================================================
+    // 2. TOOL REGISTRY
+    // =========================================================================
+    const HUB_SECTIONS = {
+      "front-office": {
+        title: "Front Office",
+        subtitle: "Daily shift, banking, and front desk reports",
+        tools: [
+          {
+            name: "Cashier Banking Reconciliation",
+            description: "Reconcile shift cash, card totals, and cashier banking sheets.",
+            status: "live",
+            url: "./front-office/cashier-banking-reconciliation.html"
+          },
+	  {
+            name: "Rooms Cleaned vs Rooms Sold Report",
+            description: "Compare housekeeping rooms cleaned against rooms sold for accuracy.",
+            status: "soon",
+            url: "./front-office/rooms-cleaned-vs-sold.html"
+          },
+          {
+            name: "Float Sheet",
+            description: "Daily front desk float count, handover, and variance tracking.",
+            status: "soon",
+            url: "./front-office/float-sheet.html"
+          },
+          {
+            name: "Pit-Check",
+            description: "Mid-shift spot check and front office compliance sheet.",
+            status: "soon",
+            url: "./front-office/pit-check.html"
+          }
+        ]
+      },
+      "reservations": {
+        title: "Reservations",
+        subtitle: "Guest meal vouchers and booking tools",
+        tools: [
+          {
+            name: "Dinner Voucher Creator",
+            description: "Import arrival sheets or add guests manually to generate A4 dinner, government dinner, and lunch vouchers.",
+            status: "live",
+            url: "https://city-lodge-hotel.github.io/Meal-Voucher-Generator/"
+          }
+        ]
+      },
+      "duty-manager": {
+        title: "Duty Manager",
+        subtitle: "PIN-protected checklists, cashups, and gratuities",
+        tools: [
+          {
+            name: "VC-Room Checklist",
+            description: "Vacant Clean room inspection checklist for Duty Manager sign-off.",
+            status: "soon",
+            url: "./duty-manager/vc-room-checklist.html"
+          },
+          {
+            name: "VR-Room Checklist",
+            description: "Vacant Ready room readiness and quality assurance checklist.",
+            status: "soon",
+            url: "./duty-manager/vr-room-checklist.html"
+          },
+          {
+            name: "Daily Cashup Report & Gratuities",
+            description: "Daily cashup summary and staff gratuity distribution report.",
+            status: "soon",
+            url: "./duty-manager/daily-cashup-gratuities.html"
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // APP LOGIC
+    // =========================================================================
+    let activeTab = "front-office";
+    let dmUnlocked = sessionStorage.getItem("cl_dm_unlocked") === "true";
+
+    const tabsBar = document.getElementById("tabsBar");
+    const toolsGrid = document.getElementById("toolsGrid");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const sectionSubtitle = document.getElementById("sectionSubtitle");
+    const lockDmBtn = document.getElementById("lockDmBtn");
+    const searchInput = document.getElementById("searchInput");
+    const pinModal = document.getElementById("pinModal");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+
+    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("en-ZA", {
+      weekday: "short",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+    tabsBar.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        if (tab === "duty-manager" && !dmUnlocked) {
+          openPinModal();
+          return;
+        }
+        switchTab(tab);
+      });
+    });
+
+    function switchTab(tab) {
+      activeTab = tab;
+      tabsBar.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      renderTools();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderTools() {
+      const section = HUB_SECTIONS[activeTab];
+      const query = searchInput.value.trim().toLowerCase();
+
+      sectionTitle.textContent = section.title;
+      sectionSubtitle.textContent = section.subtitle;
+      lockDmBtn.style.display = (activeTab === "duty-manager" && dmUnlocked) ? "inline-block" : "none";
+
+      const filtered = section.tools.filter(t =>
+        t.name.toLowerCase().includes(query) ||
+        t.description.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        toolsGrid.innerHTML = `<div class="empty-state">No tools found matching "<strong>${escapeHtml(query)}</strong>".</div>`;
+        return;
+      }
+
+      toolsGrid.innerHTML = filtered.map(tool => {
+        const isLive = tool.status === "live";
+        if (isLive) {
+          const isExternal = /^https?:\/\//i.test(tool.url);
+          const attrs = isExternal ? ` target="_blank" rel="noopener noreferrer"` : "";
+          return `
+            <a class="tool-card live" href="${escapeHtml(tool.url)}"${attrs}>
+              <div>
+                <div class="card-top">
+                  <h3>${escapeHtml(tool.name)}</h3>
+                  <span class="badge live">Live</span>
+                </div>
+                <p>${escapeHtml(tool.description)}</p>
+              </div>
+              <div class="card-action">Open Tool &rarr;</div>
+            </a>
+          `;
+        }
+        return `
+          <div class="tool-card soon">
+            <div>
+              <div class="card-top">
+                <h3>${escapeHtml(tool.name)}</h3>
+                <span class="badge soon">Coming Soon</span>
+              </div>
+              <p>${escapeHtml(tool.description)}</p>
+            </div>
+            <div class="card-action">Program not added yet</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    searchInput.addEventListener("input", renderTools);
+
+    function openPinModal() {
+      pinInput.value = "";
+      pinError.textContent = "";
+      pinModal.classList.add("open");
+      setTimeout(() => pinInput.focus(), 100);
+    }
+
+    function closePinModal() {
+      pinModal.classList.remove("open");
+    }
+
+    function verifyPin() {
+      if (pinInput.value.trim() === DUTY_MANAGER_PIN) {
+        dmUnlocked = true;
+        sessionStorage.setItem("cl_dm_unlocked", "true");
+        closePinModal();
+        switchTab("duty-manager");
+      } else {
+        pinError.textContent = "Incorrect PIN. Please try again.";
+        pinInput.value = "";
+        pinInput.focus();
+      }
+    }
+
+    function lockDutyManager() {
+      dmUnlocked = false;
+      sessionStorage.removeItem("cl_dm_unlocked");
+      switchTab("front-office");
+    }
+
+    pinInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") verifyPin();
+      if (e.key === "Escape") closePinModal();
+    });
+
+    renderTools();
+  </script>
+</body>
+</html>
