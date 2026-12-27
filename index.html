@@ -258,7 +258,7 @@
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .tool-card.live:hover {
+    .tool-card.active:hover {
       transform: translateY(-3px);
       border-color: var(--cl-red);
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
@@ -287,7 +287,7 @@
       white-space: nowrap;
     }
 
-    .badge.live {
+    .badge.active {
       background: var(--cl-green-bg);
       color: var(--cl-green);
     }
@@ -524,19 +524,19 @@
           {
             name: "Cashier Banking Reconciliation",
             description: "Reconcile shift cash, card totals, and cashier banking sheets.",
-            status: "live",
+            status: "active",
             url: "https://city-lodge-hotel.github.io/Cashier-Banking-Reconciliation/"
           },
 	  {
             name: "Rooms Cleaned vs Rooms Sold Report",
             description: "Compare housekeeping rooms cleaned against rooms sold for accuracy.",
-            status: "live",
+            status: "active",
             url: "https://city-lodge-hotel.github.io/Rooms-Clean-vs-Rooms-Sold-Report/"
           },
           {
             name: "Float Sheet",
             description: "Daily front desk float count, handover, and variance tracking.",
-            status: "live",
+            status: "active",
             url: "https://city-lodge-hotel.github.io/Float-Sheet/"
           },
           {
@@ -554,7 +554,7 @@
           {
             name: "Dinner Voucher Creator",
             description: "Import arrival sheets or add guests manually to generate A4 dinner, government dinner, and lunch vouchers.",
-            status: "live",
+            status: "active",
             url: "https://city-lodge-hotel.github.io/Meal-Voucher-Generator/"
           }
         ]
@@ -581,7 +581,7 @@
             status: "soon",
             url: "./duty-manager/daily-cashup-report.html"
           },
-	 	  {
+	  {
             name: "Gratuities",
             description: "Daily Staff gratuity distribution report.",
             status: "active",
@@ -658,16 +658,16 @@
       }
 
       toolsGrid.innerHTML = filtered.map(tool => {
-        const isLive = tool.status === "live";
-        if (isLive) {
+        const isActive = tool.status === "active";
+        if (isActive) {
           const isExternal = /^https?:\/\//i.test(tool.url);
           const attrs = isExternal ? ` target="_blank" rel="noopener noreferrer"` : "";
           return `
-            <a class="tool-card live" href="${escapeHtml(tool.url)}"${attrs}>
+            <a class="tool-card active" href="${escapeHtml(tool.url)}"${attrs}>
               <div>
                 <div class="card-top">
                   <h3>${escapeHtml(tool.name)}</h3>
-                  <span class="badge live">Live</span>
+                  <span class="badge active">Active</span>
                 </div>
                 <p>${escapeHtml(tool.description)}</p>
               </div>
